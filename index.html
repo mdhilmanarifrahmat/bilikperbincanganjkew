@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilik Perbincangan HoSZA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.css' rel='stylesheet'/>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/locales/ms.js'></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fc-event { cursor: pointer; padding: 2px 5px; border: none !important; }
+        .spinner { border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-gradient-to-r from-blue-900 to-blue-700 p-4 shadow-lg text-white">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="font-bold text-lg md:text-xl flex items-center gap-2">
+                🏢 <span>HoSZA Booking System</span>
+            </h1>
+            <div id="navButtons" class="hidden">
+                <button onclick="tukarPaparan('paparanUtama')" class="text-sm bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg font-semibold transition">
+                    ⬅ Kembali Ke Menu
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="paparanUtama" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-blue-900 mb-2">Selamat Datang</h2>
+            <p class="text-gray-500 italic text-sm">Bilik Perbincangan Kewangan HoSZA</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-8">
+            <div onclick="tukarPaparan('paparanKalendar')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-xs text-center cursor-pointer hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+                <div class="text-6xl mb-4 group-hover:scale-110 transition">📅</div>
+                <h3 class="text-xl font-bold mb-2">Kalendar Tempahan</h3>
+                <p class="text-sm text-gray-500 font-medium">Lihat kekosongan jadual & mohon bilik.</p>
+            </div>
+
+            <div onclick="tukarPaparan('paparanSemakan')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 w-full max-w-xs text-center cursor-pointer hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+                <div class="text-6xl mb-4 group-hover:scale-110 transition">📋</div>
+                <h3 class="text-xl font-bold mb-2">Semak Status</h3>
+                <p class="text-sm text-gray-500 font-medium">Lihat senarai permohonan & status terkini.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="paparanKalendar" class="hidden container mx-auto px-4 py-8">
+        <div class="bg-white p-6 rounded-xl shadow-md">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-blue-900 underline decoration-blue-300 underline-offset-8">Jadual Penggunaan</h2>
+                <button onclick="bukaModal('modalMohon')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-bold shadow-md transition">
+                    ➕ Tempahan Baru
+                </button>
+            </div>
+            <div id="calendar" class="min-h-[500px]"></div>
+        </div>
+    </div>
+
+    <div id="paparanSemakan" class="hidden container mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div class="p-6 border-b bg-gray-50">
+                <h2 class="text-xl font-bold text-blue-900">Senarai Rekod Permohonan</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-blue-900 text-white uppercase text-[11px] font-bold">
+                        <tr>
+                            <th class="p-4">Pemohon</th>
+                            <th class="p-4">Tujuan</th>
+                            <th class="p-4">Tarikh</th>
+                            <th class="p-4 text-center">Masa</th>
+                            <th class="p-4 text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodySemakan" class="text-sm">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalMohon" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-6 bg-blue-900 text-white">
+                <h3 class="text-xl font-bold">📝 Borang Tempahan</h3>
+            </div>
+            <div class="p-6 space-y-4">
+                <input type="text" id="nama" placeholder="Nama Penuh" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="text" id="tel" placeholder="No. Telefon (WhatsApp)" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="flex items-center border rounded-lg overflow-hidden pr-3">
+                    <input type="text" id="emailPrefix" placeholder="ID Staf" class="w-full p-3 outline-none">
+                    <span class="text-gray-400 text-xs font-semibold">@unisza.edu.my</span>
+                </div>
+                <input type="text" id="tujuan" placeholder="Tujuan / Nama Bilik" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="date" id="tarikh" class="w-full border p-3 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="flex gap-4">
+                    <input type="time" id="m1" class="flex-1 border p-3 rounded-lg outline-none">
+                    <input type="time" id="m2" class="flex-1 border p-3 rounded-lg outline-none">
+                </div>
+                <div id="formMsg" class="text-center font-bold text-sm"></div>
+                <button onclick="hantar()" id="btnSub" class="w-full bg-blue-600 hover:bg-blue-800 text-white font-bold py-3 rounded-xl transition shadow-lg">
+                    Hantar Sekarang
+                </button>
+                <button onclick="tutupModal('modalMohon')" class="w-full text-gray-400 font-bold py-2 hover:text-red-500 transition">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL API ANDA YANG TELAH DIKEMASKINI
+        const API_URL = "https://script.google.com/macros/s/AKfycbxrcjg0EmjFRMybFxiLnRgs13GAuGBgYMbQny_teZ-VVRTaB3l9oX53Ya7QyAoIJgCCyw/exec";
+
+        var calendar;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ms',
+                initialView: 'dayGridMonth',
+                headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek' },
+                events: function(info, successCallback, failureCallback) {
+                    fetch(API_URL + "?action=kalendar")
+                        .then(res => res.json())
+                        .then(data => successCallback(data))
+                        .catch(err => console.error("Ralat Kalendar:", err));
+                }
+            });
+        });
+
+        function tukarPaparan(id) {
+            const screens = ['paparanUtama', 'paparanKalendar', 'paparanSemakan'];
+            screens.forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById('navButtons').classList.toggle('hidden', id === 'paparanUtama');
+            if (id === 'paparanKalendar') setTimeout(() => calendar.render(), 200);
+            if (id === 'paparanSemakan') muatDataSemakan();
+        }
+
+        function muatDataSemakan() {
+            const tbody = document.getElementById('tbodySemakan');
+            tbody.innerHTML = `<tr><td colspan="5" class="p-10 text-center"><div class="spinner mr-2"></div> Sedang Memuatkan...</td></tr>`;
+            fetch(API_URL + "?action=semakan")
+                .then(res => res.json())
+                .then(data => {
+                    let html = "";
+                    data.forEach(r => {
+                        let badge = "bg-gray-100 text-gray-600";
+                        if (r.status === 'APPROVED' || r.status === 'LULUS') badge = "bg-green-100 text-green-700";
+                        if (r.status === 'PENDING') badge = "bg-amber-100 text-amber-700";
+                        html += `<tr class="border-b hover:bg-gray-50 transition"><td class="p-4 font-bold text-blue-900">${r.nama}</td><td class="p-4 text-xs">${r.tujuan}</td><td class="p-4">${r.tarikhGuna}</td><td class="p-4 text-center font-mono">${r.masa}</td><td class="p-4 text-center"><span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase ${badge}">${r.status}</span></td></tr>`;
+                    });
+                    tbody.innerHTML = html || "<tr><td colspan='5' class='text-center p-10'>Tiada rekod ditemui.</td></tr>";
+                });
+        }
+
+        function hantar() {
+            const btn = document.getElementById('btnSub');
+            const nama = document.getElementById('nama').value.trim();
+            if (!nama) return alert("Sila isi nama!");
+
+            btn.disabled = true;
+            btn.innerText = "Sedang Dihantar...";
+            
+            const payload = {
+                nama: nama,
+                tel: document.getElementById('tel').value,
+                email: document.getElementById('emailPrefix').value + "@unisza.edu.my",
+                tujuan: document.getElementById('tujuan').value,
+                tarikh: document.getElementById('tarikh').value,
+                masaMula: document.getElementById('m1').value,
+                masaTamat: document.getElementById('m2').value
+            };
+
+            fetch(API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: JSON.stringify(payload)
+            }).then(() => {
+                alert("Berjaya! Tempahan anda telah direkodkan.");
+                location.reload();
+            }).catch(() => {
+                alert("Berlaku ralat. Sila cuba lagi.");
+                btn.disabled = false;
+                btn.innerText = "Hantar Sekarang";
+            });
+        }
+
+        function bukaModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function tutupModal(id) { document.getElementById(id).classList.add('hidden'); }
+    </script>
+</body>
+</html>
